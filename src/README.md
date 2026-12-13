@@ -5,7 +5,7 @@ Each folder under `src/pages/` contains the markup, behavior and page-specific s
 | Folder | Start here | Related files in the same folder |
 | --- | --- | --- |
 | main-page | Home.jsx | Home.css, Resume.jsx |
-| account | Account.jsx | account.css, storage.js |
+| account | storage.js | Browser storage |
 | languages | LanguagesPage.jsx | Languages.css, languagesData.js, arabic.js, LearningHub.jsx |
 | lessons | WayLearningApp.jsx | index.css, lessonChecks.js, lessonLabels.js, courseAvailability.js, data.ts, shopping.jsx, components/, content/ |
 | practice | PracticeApp.jsx | Practice.css, WorldMap.jsx, CountryCard.jsx, countries.js, mapData.js, images/ |
@@ -25,6 +25,6 @@ Each folder under `src/pages/` contains the markup, behavior and page-specific s
 - `languages/LearningHub.jsx` selects tools opened from Languages. Compare and Study Plan reuse the language catalog and translations.
 - `lessons/content/` contains one file per language. Keep the order aligned with `lessons/data.ts` because saved progress uses lesson indexes.
 - `practice/PracticeApp.jsx` manages the shared learning session for Practice, Quizzes, Review and Progress. Their common styles live in `practice/Practice.css`. Lessons and quizzes share the quiz question bank.
-- `account/storage.js` handles guest and signed-in progress. The server code and database queries stay outside the browser source in the root `backend/` folder.
+| account | storage.js | Browser storage |
 
-Run `npm run dev` for development, `node backend/test.mjs` for the account checks, and `npm run build` to regenerate the production files in `dist/`.
+| account | storage.js | Browser storage |

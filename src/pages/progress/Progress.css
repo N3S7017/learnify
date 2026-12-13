@@ -1,0 +1,80 @@
+.practice-app .progress-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.practice-app .stat-card {
+  background: rgba(255,255,255,.66);
+  padding: 22px 12px;
+  border: 1px solid rgba(135,119,226,.16);
+  border-radius: 16px;
+  text-align: center;
+  backdrop-filter: blur(14px);
+}
+
+.practice-app .stat-card h3 {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.practice-app .stat-card span {
+  color: #4f46e5;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.practice-app .language-progress-item {
+  margin-top: 15px;
+}
+
+.practice-app .language-progress-item progress {
+  display: block;
+  margin-top: 8px;
+}
+
+.practice-app .quiz-history {
+  overflow-x: auto;
+}
+
+.practice-app .quiz-history table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 380px;
+}
+
+.practice-app .quiz-history th, .practice-app .quiz-history td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.practice-app .quiz-history th {
+  background: #edf2fa;
+}
+
+.practice-app #progress #reset-progress {
+  background: #b91c1c;
+  margin-top: 18px;
+}
+
+.practice-app .progress-continue-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgba(93,64,190,.28);
+  border-radius: 999px;
+  background: rgba(128,94,230,.12);
+  color: #4c319b;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.practice-app .progress-continue-link:hover {
+  background: linear-gradient(135deg, #8150ea, #5549df);
+  color: #fff;
+}

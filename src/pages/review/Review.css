@@ -1,0 +1,124 @@
+.practice-app .mistake-retry-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.practice-app .mistake-retry-panel > button {
+  border: 1px solid rgba(255,255,255,.82);
+  box-shadow: 0 6px 18px rgba(73,59,166,.2);
+}
+
+.practice-app .review-item {
+  border-left: 4px solid #ef4444;
+}
+
+/* Keep the review list readable without letting each missed answer dominate the page. */
+
+.practice-app #review {
+  padding: clamp(14px, 2vw, 22px);
+}
+
+.practice-app #review > h2 {
+  margin-bottom: 4px;
+  font-size: 1.35rem;
+}
+
+.practice-app #review > p {
+  margin: 4px 0 12px;
+}
+
+.practice-app #review #review-list {
+  display: grid;
+  gap: 8px;
+}
+
+.practice-app #review .review-item {
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.practice-app #review .review-item h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.practice-app #review .review-item p {
+  margin: 3px 0;
+}
+
+.practice-app #review #retry-mistakes {
+  margin-top: 12px;
+}
+
+.practice-app .mistake-retry-action {
+  margin-top: 14px;
+}
+
+.practice-app .review-group {
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 16px;
+  background: rgba(210,213,255,.22);
+}
+
+.practice-app .review-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  color: #3b278a;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.practice-app .review-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.practice-app .review-group > summary::after {
+  content: "+";
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(124,58,237,.12);
+  color: #4c1d95;
+  font-size: 1.15rem;
+}
+
+.practice-app .review-group[open] > summary::after {
+  content: "−";
+}
+
+.practice-app .review-group-heading span {
+  margin-left: auto;
+  margin-right: 10px;
+  font-size: .8rem;
+  font-weight: 650;
+  opacity: .75;
+}
+
+.practice-app .review-group-questions {
+  display: grid;
+  gap: 7px;
+  padding-top: 8px;
+}
+
+.practice-app #review .review-group .review-item {
+  padding: 9px 12px;
+  border-left-width: 3px;
+  border-radius: 11px;
+}
+
+.practice-app #review .review-item h4 {
+  margin: 0 0 4px;
+  font-size: .95rem;
+}
+
+.practice-app #review .review-item p {
+  font-size: .86rem;
+}

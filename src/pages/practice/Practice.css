@@ -1,0 +1,1018 @@
+/* =========================
+   1. Global Settings
+========================= */
+
+.practice-app {
+  --background: #0b1120;
+  --surface: #162238;
+  --primary: #3e7ce0;
+  --secondary: #316eb9;
+  --text: #090909;
+  --muted: #1e75f0;
+  --border: #ffffff18;
+}
+
+.practice-app * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.practice-app #language-map,
+.practice-app #review,
+.practice-app #quizzes,
+.practice-app #progress {
+  scroll-margin-top: 82px;
+}
+
+.practice-app {
+  scroll-behavior: smooth;
+}
+
+.practice-app {
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(
+        ellipse at top,
+        #1e3a5f 0%,
+        #0f172a 45%,
+        #0b1120 100%
+    );
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+/* =========================
+   2. Navigation Bar
+========================= */
+
+.practice-app .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 22px 6%;
+  background: #0b1120e8;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+  gap: 25px;
+}
+
+.practice-app .logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--secondary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.practice-app .navbar nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.practice-app .navbar nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 17px;
+  border-radius: 8px;
+  transition: 0.25s;
+}
+
+.practice-app .navbar nav a:hover,
+.practice-app .navbar nav a.active {
+  color: white;
+  background: #3b82f625;
+}
+/* =========================
+   3. Main Content
+========================= */
+
+.practice-app main {
+  width: 92%;
+  max-width: 1600px;
+  margin: 0 auto;
+  flex: 1;
+  min-width: 0;
+}
+/* =========================
+   4. Hero Section
+========================= */
+
+.practice-app .hero {
+  text-align: center;
+  padding: 65px 20px 40px;
+}
+
+.practice-app .hero-label {
+  display: inline-block;
+  color: var(--secondary);
+  background: #3b82f615;
+  border: 1px solid #3b82f640;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.practice-app .hero h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(
+        90deg,
+        #ffffff,
+        #60a5fa
+    );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+}
+
+.practice-app .hero p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: auto;
+}
+/* =========================
+   5. Language Map Layout
+========================= */
+
+.practice-app #language-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 25px;
+  align-items: stretch;
+  background: #ffffff05;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  margin-bottom: 35px;
+}
+
+.practice-app #language-map > h1,
+.practice-app #language-map > h2,
+.practice-app #language-map > p {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.practice-app #language-map > h1,
+.practice-app #language-map > h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  color: var(--text);
+}
+
+.practice-app #language-map > p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.practice-app .map-zoom-frame > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+  min-width: 0;
+  padding: 15px;
+  background: #0b112060;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+/* =========================
+   6. Interactive Countries
+========================= */
+
+.practice-app #DE,
+.practice-app .United.Kingdom {
+  fill: #3b82f6;
+  cursor: pointer;
+  transition: fill 0.3s,
+                transform 0.3s,
+                filter 0.3s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.practice-app #DE:hover,
+.practice-app .United.Kingdom:hover {
+  fill: #60a5fa;
+  transform: scale(1.8);
+  filter: drop-shadow(0 0 6px #60a5fa);
+}
+
+.practice-app #DE.selected {
+  fill: url(#germany-flag);
+}
+
+.practice-app .United.Kingdom.selected {
+  fill: url(#uk-flag);
+}
+/* =========================
+   7. Country Information
+========================= */
+
+.practice-app #country-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: linear-gradient(
+        160deg,
+        #1e293b,
+        #111827
+    );
+  color: var(--text);
+  padding: 22px;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #00000030;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.practice-app #country-info[hidden] {
+  display: none;
+}
+
+.practice-app #country-photo {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #334155;
+}
+
+.practice-app #country-info h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+}
+
+.practice-app #country-info h3 {
+  font-size: 17px;
+  color: var(--secondary);
+  margin-top: 8px;
+}
+
+.practice-app #country-info p {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.practice-app #country-info strong {
+  color: white;
+}
+/* =========================
+   8. Start Practice Button
+========================= */
+
+.practice-app #start-practice {
+  display: block;
+  width: 100%;
+  background: linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6
+    );
+  color: white;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 11px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: auto;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #2563eb30;
+  transition: 0.3s;
+}
+
+.practice-app #start-practice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #2563eb60;
+}
+
+.practice-app #start-practice:active {
+  transform: translateY(0);
+}
+/* =========================
+   9. Language Level
+========================= */
+
+.practice-app #language-level {
+  text-align: center;
+  background: #ffffff06;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 35px 20px;
+  margin-bottom: 35px;
+}
+
+.practice-app #language-level h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.practice-app select {
+  width: 100%;
+  max-width: 350px;
+  background: #1e293b;
+  color: white;
+  padding: 15px 20px;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  color-scheme: dark;
+  transition: 0.3s;
+}
+
+.practice-app select:hover,
+.practice-app select:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 4px #3b82f620;
+}
+/* =========================
+   10. Footer
+========================= */
+
+.practice-app footer {
+  text-align: center;
+  padding: 25px 20px;
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+/* =========================
+   11. Accessibility
+========================= */
+
+.practice-app a:focus-visible,
+.practice-app button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 4px;
+}
+/* =========================
+   12. Tablet Screens
+========================= */
+
+@media (max-width: 1024px) {
+  .practice-app #language-map {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .practice-app #country-photo {
+    height: 160px;
+  }
+
+  .practice-app .navbar {
+    padding: 18px 4%;
+  }
+
+  .practice-app .navbar nav {
+    gap: 5px;
+  }
+}
+/* =========================
+   13. Mobile Screens
+========================= */
+
+@media (max-width: 768px) {
+  .practice-app .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 18px 10px;
+  }
+
+  .practice-app .navbar nav {
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .practice-app .navbar nav a {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .practice-app main {
+    width: 94%;
+  }
+
+  .practice-app .hero {
+    padding: 40px 10px 30px;
+  }
+
+  .practice-app .hero h1 {
+    font-size: 34px;
+  }
+
+  .practice-app .hero p {
+    font-size: 15px;
+  }
+
+  .practice-app #language-map {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 15px;
+    gap: 18px;
+    border-radius: 16px;
+  }
+
+  .practice-app .map-zoom-frame > svg {
+    padding: 5px;
+  }
+
+  .practice-app #country-info {
+    padding: 18px;
+  }
+
+  .practice-app #country-photo {
+    height: 210px;
+  }
+
+  .practice-app #language-level {
+    padding: 25px 15px;
+  }
+
+  .practice-app #start-practice {
+    margin-top: 15px;
+  }
+}
+/* =========================
+   14. Small Mobile Screens
+========================= */
+
+@media (max-width: 400px) {
+  .practice-app .hero h1 {
+    font-size: 28px;
+  }
+
+  .practice-app .logo {
+    font-size: 21px;
+  }
+
+  .practice-app .navbar nav a {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .practice-app #country-photo {
+    height: 170px;
+  }
+}
+/* =========================
+   15. Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-app {
+    scroll-behavior: auto;
+  }
+
+  .practice-app * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================
+   1. Page Background
+========================= */
+
+.practice-app {
+  background: linear-gradient(
+        135deg,
+        #b8e5fa,
+        #e2e8ff,
+        #d9cffb
+    );
+  color: #14213d;
+}
+
+.practice-app .hero h1 {
+  background: none;
+  color: #14213d;
+}
+
+.practice-app .hero p {
+  color: #475569;
+}
+
+.practice-app .hero-label {
+  color: #2563eb;
+}
+/* =========================
+   2. Map Layout
+========================= */
+
+.practice-app #language-map {
+  background: transparent;
+  border: none;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: stretch;
+  gap: 20px;
+  padding: 0;
+}
+
+.practice-app #language-map > h1,
+.practice-app #language-map > h2 {
+  color: #14213d;
+}
+
+.practice-app #language-map > p {
+  color: #475569;
+}
+
+.practice-app .map-zoom-frame > svg {
+  background: #e5f1fc;
+  border: 10px solid white;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px #14213d20;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+/* =========================
+   3. Remove Blue Rectangle
+========================= */
+
+.practice-app .practice-country:focus {
+  outline: none;
+}
+
+.practice-app .practice-country:focus-visible {
+  stroke: #1e40af;
+  stroke-width: 2px;
+}
+
+.practice-app .practice-country {
+  -webkit-tap-highlight-color: transparent;
+}
+/* =========================
+   4. Country Card
+========================= */
+
+.practice-app #country-info {
+  display: flex;
+  flex-direction: column;
+  background: #f8faff;
+  color: #14213d;
+  padding: 14px;
+  border: 2px solid white;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px #14213d20;
+  gap: 15px;
+  overflow: hidden;
+}
+
+.practice-app #country-info[hidden] {
+  display: none;
+}
+/* =========================
+   5. Country Image
+========================= */
+
+.practice-app #country-photo {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+/* =========================
+   6. Country Name and Flag
+========================= */
+
+.practice-app #country-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #e9e8fa;
+  color: #14213d;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.practice-app .country-flag {
+  width: 48px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+/* =========================
+   7. Country Information
+========================= */
+
+.practice-app #country-info p {
+  color: #14213d;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.practice-app #country-info h3 {
+  color: #14213d;
+  font-size: 16px;
+}
+
+.practice-app #country-capital,
+.practice-app #country-language,
+.practice-app #country-landmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #edf2fa;
+  border-radius: 10px;
+}
+
+.practice-app #country-capital::before {
+  content: "\1F3DB\FE0F";
+  font-size: 21px;
+}
+
+.practice-app #country-language::before {
+  content: "\1F4AC";
+  font-size: 21px;
+}
+
+.practice-app #country-landmark::before {
+  content: "\1F4CD";
+  font-size: 21px;
+}
+/* =========================
+   8. Related Countries
+========================= */
+
+.practice-app #language-description {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.practice-app .related-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #e9e8f5;
+  color: #14213d;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.practice-app .related-country img {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+/* =========================
+   9. Start Practice Button
+========================= */
+
+.practice-app #start-practice {
+  margin-top: auto;
+  background: linear-gradient(
+        110deg,
+        #9357f5,
+        #4f46e5
+    );
+  color: white;
+  padding: 18px 12px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 6px 18px #635bff35;
+  transition: 0.3s;
+}
+
+.practice-app #start-practice::before {
+  content: "\25B6";
+  margin-right: 10px;
+}
+
+.practice-app #start-practice:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+/* =========================
+   10. Map Legend
+========================= */
+
+.practice-app .map-legend {
+  grid-column: 1 / -1;
+  background: #ffffffb0;
+  color: #14213d;
+  padding: 15px;
+  border-radius: 12px;
+}
+/* =========================
+   11. Level Selection
+========================= */
+
+.practice-app #language-level {
+  background: #ffffffc0;
+  color: #14213d;
+  border: 2px solid white;
+  border-radius: 20px;
+}
+
+.practice-app #language-level select {
+  background: white;
+  color: #14213d;
+  border: 1px solid #cbd5e1;
+  color-scheme: light;
+}
+
+.practice-app footer {
+  color: #475569;
+}
+/* =========================
+   12. Tablet Responsive
+========================= */
+
+@media (max-width: 1024px) {
+  .practice-app #language-map {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 15px;
+  }
+
+  .practice-app #country-photo {
+    height: 170px;
+  }
+
+  .practice-app #country-name {
+    font-size: 21px;
+  }
+}
+/* =========================
+   13. Mobile Responsive
+========================= */
+
+@media (max-width: 768px) {
+  .practice-app #language-map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .practice-app .map-zoom-frame > svg {
+    width: 100%;
+    height: auto;
+    border-width: 6px;
+  }
+
+  .practice-app #country-info {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .practice-app #country-photo {
+    height: 220px;
+  }
+
+  .practice-app #start-practice {
+    margin-top: 15px;
+  }
+}
+/* Learning sections */
+
+.practice-app #quizzes, .practice-app #review, .practice-app #progress {
+  background: rgba(255, 255, 255, .62);
+  color: #14213d;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid rgba(135, 119, 226, .24);
+  border-radius: 24px;
+  margin-bottom: 35px;
+  box-shadow: 0 12px 30px rgba(54, 55, 126, .12);
+  backdrop-filter: blur(16px);
+}
+
+.practice-app #quizzes h2, .practice-app #review h2, .practice-app #progress h2 {
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.practice-app #quizzes p, .practice-app #review p, .practice-app #progress p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.practice-app #quiz-setup,
+.practice-app #quiz-container,
+.practice-app #quiz-result,
+.practice-app .language-progress,
+.practice-app .quiz-history,
+.practice-app .review-item {
+  background: rgba(255, 255, 255, .66);
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 16px;
+  margin-top: 18px;
+  border: 1px solid rgba(135, 119, 226, .16);
+  backdrop-filter: blur(14px);
+}
+
+.practice-app #quizzes button,
+.practice-app #review button,
+.practice-app #progress button,
+.practice-app #quiz-result a {
+  display: inline-block;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #9357f5, #4f46e5);
+  color: white;
+  padding: 13px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.practice-app #quizzes button:hover:not(:disabled),
+.practice-app #review button:hover:not(:disabled),
+.practice-app #progress button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.practice-app #quizzes button:disabled, .practice-app #review button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.practice-app #quiz-progress, .practice-app .language-progress-item progress {
+  width: 100%;
+  accent-color: #4f46e5;
+}
+
+.practice-app #quizzes [hidden],
+.practice-app #review [hidden],
+.practice-app #progress [hidden] {
+  display: none !important;
+}
+
+.practice-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.practice-app #language-map .practice-country {
+  transform: none;
+}
+
+.practice-app .map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.practice-app .map-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+/* Shared purple-blue glass surfaces across practice, review, and quizzes. */
+
+.practice-app {
+  --text: #27234d;
+  --muted: #5c5a7b;
+  background: linear-gradient(135deg, #d8c8ff 0%, #c6d5ff 52%, #bfdcff 100%);
+}
+
+.practice-app #language-map,
+.practice-app #language-level,
+.practice-app #quizzes,
+.practice-app #review,
+.practice-app #progress,
+.practice-app #country-info,
+.practice-app #quiz-setup,
+.practice-app #quiz-container,
+.practice-app #quiz-result,
+.practice-app .language-progress,
+.practice-app .quiz-history,
+.practice-app .review-item,
+.practice-app .stat-card,
+.practice-app .map-legend {
+  background-color: rgba(255,255,255,.4) !important;
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 14px 34px rgba(67,56,155,.13), inset 0 1px 0 rgba(255,255,255,.68);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.practice-app #language-map {
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.practice-app .map-zoom-frame > svg {
+  background: rgba(220,229,255,.42);
+  border: 1px solid rgba(255,255,255,.72);
+  backdrop-filter: blur(18px);
+}
+
+.practice-app #country-name,
+.practice-app #country-capital,
+.practice-app #country-language,
+.practice-app #country-landmark,
+.practice-app .related-country,
+.practice-app .quiz-history th {
+  background: rgba(194,190,255,.32);
+}
+
+.practice-app #language-level select {
+  background: rgba(255,255,255,.55);
+  border-color: rgba(255,255,255,.82);
+  backdrop-filter: blur(12px);
+}
+
+.practice-app #language-level {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 22px 0 34px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 22px;
+}
+
+.practice-app #language-level select {
+  width: min(100%, 420px);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #27234d;
+  font: inherit;
+}
+
+.practice-app #language-level label,
+.practice-app #language-level h2 {
+  color: #27234d;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.practice-app .level-description {
+  max-width: 760px;
+  color: #4f4a78;
+  line-height: 1.7;
+}
+
+.practice-app .focused-practice-heading {
+  padding-bottom: 22px;
+}
+
+.practice-app .map-zoom-frame {
+  position: relative;
+  grid-column: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.practice-app .map-zoom-frame > svg {
+  display: block;
+  transform-origin: center;
+}
+
+.practice-app .map-zoom-frame.is-dragging > svg {
+  cursor: grabbing !important;
+}
+
+.practice-app .map-zoom-controls {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.practice-app .map-zoom-controls button {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 10px;
+  background: rgba(76,29,149,.9);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(30,20,75,.2);
+}

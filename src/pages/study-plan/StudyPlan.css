@@ -1,0 +1,37 @@
+.study-week-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.study-day-card {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .study-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .study-week-grid {
+    grid-template-columns: repeat(28, minmax(0, 1fr));
+  }
+
+  .study-day-card {
+    grid-column: span 7;
+  }
+
+  .study-day-card:nth-child(5) {
+    grid-column: 4 / span 7;
+  }
+
+  .study-day-card:nth-child(6) {
+    grid-column: 11 / span 7;
+  }
+
+  .study-day-card:nth-child(7) {
+    grid-column: 18 / span 7;
+  }
+}

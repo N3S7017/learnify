@@ -1,0 +1,49 @@
+.account-screen {
+  display:grid; place-items:center; min-height:100svh; padding:24px 16px;
+  background:radial-gradient(circle at 14% 15%,#f1eaff,transparent 48%),linear-gradient(135deg,#d9caff,#bfdfff);
+  color:#281956; font-family:"Poppins",system-ui,sans-serif;
+}
+.account-card {
+  width:min(950px,100%); display:grid; grid-template-columns: .94fr 1.06fr;
+  border-radius:32px; overflow:hidden; border:1px solid #fffe;
+  background:#ffffffda; box-shadow:0 28px 80px #42228530;
+}
+.account-brand,.account-card form {padding:clamp(28px,4vw,56px)}
+.account-brand {
+  display:flex;flex-direction:column;justify-content:space-between;color:white;
+  background:radial-gradient(circle at 75% 50%,#9363ff,transparent 60%),linear-gradient(145deg,#30145f,#6932d6);
+}
+.account-brand strong {font-size:30px;letter-spacing:-1.5px;font-weight:850}
+.account-brand strong span {color:#cfbbff}
+.greetings {position:relative;width:100%;height:260px;display:grid;place-items:center}
+.greetings svg {width:190px;color:#ece3ff;transform:rotate(-18deg)}
+.greetings span {position:absolute;z-index:1;padding:8px 17px;border-radius:18px 18px 18px 4px;background:white;color:#5224ae;font-weight:700;box-shadow:0 6px 20px #21004740}
+.greetings span:first-child {top:12%;left:3%;transform:rotate(-8deg)}
+.greetings span:nth-child(2) {right:0;top:39%;font-size:21px;transform:rotate(6deg)}
+.greetings span:nth-child(3) {left:10%;bottom:9%;transform:rotate(5deg)}
+.account-brand h2,.account-card h1 {font-size:clamp(25px,3vw,32px);font-weight:750;line-height:1.25;letter-spacing:-1px}
+.account-brand p {color:#eee5ff;line-height:1.7;margin-top:12px}
+.account-card form {align-self:center}
+.account-card form p,.account-switch,.account-card small {color:#615b7d;font-size:14px;margin-top:9px}
+.account-card label {display:block;margin-top:20px;font-size:14px;font-weight:650}
+.account-card input {display:block;background:white;border:1px solid #cfc9eb;border-radius:12px;padding:13px 14px;margin-top:6px;width:100%;font-weight:400;font-size:16px}
+.account-card input:focus {outline:3px solid #dbcbff;border-color:#7c3aed}
+.account-card button,.account-tools button {cursor:pointer;font-weight:650}
+.account-card button:disabled {opacity:.6;cursor:wait}
+.pass-field {position:relative}
+.pass-field input {padding-right:68px}
+.pass-field button {position:absolute;right:14px;top:13px;font-size:14px}
+.account-switch,.account-card small {display:block;text-align:center}
+.account-switch button,.pass-field button {color:#6429bb}
+.account-card .account-primary {background:linear-gradient(115deg,#7737e5,#5444db);color:white;border-radius:12px;padding:14px;box-shadow:0 6px 16px #5826af25}
+.account-primary,.account-guest {width:100%;margin:22px 0 6px}
+.account-guest {border-top:1px solid #ded9ed;padding-top:17px;color:#4e3892}
+.account-card small {font-size:12px;margin-top:4px}
+.account-card form [role=alert] {color:#9c2040}
+.account-tools {display:flex;gap:10px;font-size:13px;align-items:center;max-width:100%;overflow-wrap:anywhere}
+.account-exit {border:1px solid #ffffff85;border-radius:24px;padding:6px 12px;white-space:nowrap}
+@media(max-width:720px){
+  .account-card {grid-template-columns:1fr;max-width:460px}
+  .account-brand {padding:16px 28px}
+  .account-brand h2,.account-brand p,.greetings {display:none}
+}

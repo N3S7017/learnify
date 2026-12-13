@@ -1,0 +1,43 @@
+@import "tailwindcss";
+/* Purple theme: the brand color lives here, so one change restyles the whole site. */
+
+@theme {
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #4c1d95;
+  --color-brand-900: #2e1065;
+  --shadow-card: 0 4px 14px rgba(76, 29, 149, 0.12);
+  --color-brand-500: #6366f1;
+}
+
+@layer base {
+  body {
+    @apply text-slate-900 font-sans;
+    background: linear-gradient(135deg, #d9caff 0%, #c8d5ff 52%, #c3deff 100%);
+    min-height: 100%;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    background-color: rgb(255 255 255 / 42%) !important;
+    border: 1px solid rgb(255 255 255 / 62%);
+    box-shadow: 0 14px 34px rgb(67 56 155 / 14%), inset 0 1px 0 rgb(255 255 255 / 60%);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+  }
+}
+
+select {
+  color: #30246f;
+  background-color: #e7e4ff !important;
+  border-color: #a89bf1 !important;
+}
+
+select option {
+  color: #30246f;
+  background-color: #e7e4ff;
+}

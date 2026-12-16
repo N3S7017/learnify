@@ -12,4 +12,13 @@ Learnify is a beginner-friendly website for learning natural languages. Learners
 2. Open a terminal in this folder and run `npm install`.
 3. Run `npm run dev` and open the local address printed in the terminal.
 
-Progress is saved in this browser. This frontend runs independently of the hosted service.
+## Pages and features
+
+- The home page is at `/`.
+- The home page's Languages link opens `/languages`, where learners can search and filter the catalog.
+- **Start learning** opens lessons for English, German, Italian, Korean, Spanish, or Turkish. The other catalog languages open their starter tips while lessons are added.
+- `/lessons` contains the lesson dashboard, levels, lesson content, and course progress.
+- `/practice` contains the interactive map, quizzes, review of missed questions, and quiz progress. `/quizzes`, `/review`, and `/progress` open those sections directly.
+- The catalog also includes language comparison, study planning, and learning motivation pages.
+
+The site uses React, Vite, Tailwind CSS, and React Router.

@@ -1,3 +1,4 @@
+import { AccountMenu } from "./pages/account/Account.jsx";
 import { lazy, Suspense } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/main-page/Home.jsx";
@@ -66,6 +67,7 @@ function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <AccountMenu />
       </div>
     </header>
   );
